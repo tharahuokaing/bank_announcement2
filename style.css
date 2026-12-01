@@ -6,12 +6,16 @@
     --text-heading: #1a252f;
     --text-secondary: #7f8c8d;
     --border-color: #dcdde1;
+    --accent-color: #00a8ff;
+    --cta-bg: #009432;
+    --cta-hover: #00621b;
+    --cta-text: #ffffff;
     --announcement-bg: linear-gradient(135deg, #2f3640, #353b48);
     --announcement-text: #ffffff;
     --shadow-color: rgba(0, 0, 0, 0.05);
 }
 
-/* --- Dark Mode Variables Overrides --- */
+/* --- Dark Mode Variable Overrides --- */
 body.dark-mode {
     --bg-color: #121212;
     --card-bg: #1e1e1e;
@@ -41,7 +45,20 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* --- Logo & Header Navbar --- */
+/* --- Screen-Reader Helper --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Central Logo Banner --- */
 .logo-container {
     display: flex;
     justify-content: center;
@@ -52,14 +69,18 @@ body {
 }
 
 .central-logo {
+    display: block;
+    margin: 0 auto;
     max-width: 100%;
-    height: auto;
     max-height: 120px;
+    width: auto;
+    height: auto;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 4px 12px var(--shadow-color);
 }
 
+/* --- Header Navbar --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -79,7 +100,14 @@ body {
     gap: 12px;
 }
 
-.logo-icon img {
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon img,
+.brand-mark {
     width: 32px;
     height: 32px;
     object-fit: contain;
@@ -97,28 +125,14 @@ body {
 }
 
 /* --- Controls Group (Dark Mode Button + Language Selector) --- */
-.navbar-controls {
+.navbar-controls,
+.lang-dropdown {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.theme-toggle-btn {
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background-color: var(--card-bg);
-    color: var(--text-primary);
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-}
-
-.theme-toggle-btn:hover {
-    border-color: #00a8ff;
-}
-
+.theme-toggle-btn,
 .lang-switch-btn {
     padding: 8px 14px;
     font-size: 14px;
@@ -128,12 +142,19 @@ body {
     background-color: var(--card-bg);
     color: var(--text-primary);
     cursor: pointer;
-    outline: none;
-    transition: all 0.2s ease-in-out;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
+.theme-toggle-btn:hover,
 .lang-switch-btn:hover {
-    border-color: #00a8ff;
+    border-color: var(--accent-color);
+}
+
+.theme-toggle-btn:focus-visible,
+.lang-switch-btn:focus-visible,
+.dashboard-card a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 /* --- Announcement Banner --- */
@@ -193,10 +214,11 @@ body {
     border-radius: 8px;
 }
 
-.dashboard-card h3 {
+.dashboard-card h2 {
     font-size: 1.15rem;
     color: var(--text-heading);
     margin-bottom: 8px;
+    font-weight: 700;
 }
 
 .dashboard-card p {
@@ -208,17 +230,17 @@ body {
 
 .card-link {
     margin-top: auto;
-    background-color: #009432;
-    color: #ffffff;
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
     padding: 8px 16px;
     border-radius: 4px;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease;
 }
 
 .dashboard-card a:hover .card-link {
-    background-color: #00621b;
+    background-color: var(--cta-hover);
 }
 
 /* --- Footer --- */
@@ -243,41 +265,8 @@ footer {
         justify-content: center;
     }
 
-    .navbar-controls {
+    .navbar-controls,
+    .lang-dropdown {
         justify-content: center;
     }
-}
-
-.logo-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    margin: 20px 0;
-}
-
-.central-logo {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-    height: auto;
-}
-
-.brand-mark {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
 }
