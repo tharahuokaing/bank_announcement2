@@ -7,7 +7,7 @@ const translations = {
         announcementText: "🔒 System Security Verified: Penetration testing passed successfully. New customer utilities added below!"
     },
     km: {
-        headerTitle: "ផតថលធនាគារ ហួកាំង តារា",
+        headerTitle: "ផតថលធនាគារ ហួកាំង ថារ៉ា",
         headerSubtitle: "ការដាក់ឱ្យដំណើរការផ្ទៀងផ្ទាត់សុវត្ថិភាពក្រោយពេលសាកល្បងជ្រៀតចូល",
         announcementText: "🔒 បញ្ជាក់សុវត្ថិភាពប្រព័ន្ធ៖ ការធ្វើតេស្តជ្រៀតចូលបានជោគជ័យ។ បានបន្ថែមមុខងារថ្មីៗសម្រាប់អតិថិជនខាងក្រោម!"
     },
@@ -34,24 +34,35 @@ const translations = {
 };
 
 function changeLanguage(langCode) {
-    if (!langCode) return;
+    if (!langCode || !translations[langCode]) return;
     currentLang = langCode;
+    document.documentElement.lang = langCode;
+    localStorage.setItem('lang', langCode);
 
-    // Update main text elements from dictionary
+    const langSelect = document.getElementById('langSelect');
+    if (langSelect && langSelect.value !== langCode) {
+        langSelect.value = langCode;
+    }
+
     const headerTitle = document.getElementById('headerTitle');
     const headerSubtitle = document.getElementById('headerSubtitle');
     const announcementText = document.getElementById('announcementText');
 
-    if (translations[currentLang]) {
-        if (headerTitle) headerTitle.textContent = translations[currentLang].headerTitle;
-        if (headerSubtitle) headerSubtitle.textContent = translations[currentLang].headerSubtitle;
-        if (announcementText) announcementText.textContent = translations[currentLang].announcementText;
-    }
+    if (headerTitle) headerTitle.textContent = translations[currentLang].headerTitle;
+    if (headerSubtitle) headerSubtitle.textContent = translations[currentLang].headerSubtitle;
+    if (announcementText) announcementText.textContent = translations[currentLang].announcementText;
 
-    // Update all elements with data attributes matching current language
     document.querySelectorAll(`[data-${currentLang}]`).forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
+        const localizedValue = el.getAttribute(`data-${currentLang}`);
+        if (localizedValue !== null) {
+            el.textContent = localizedValue;
+        }
     });
+
+    const titleEl = document.querySelector('title');
+    if (titleEl && titleEl.hasAttribute(`data-${currentLang}`)) {
+        document.title = titleEl.getAttribute(`data-${currentLang}`);
+    }
 }
 
 // --- Dark Mode / Light Mode Toggle ---
@@ -62,15 +73,15 @@ function toggleTheme() {
     body.classList.toggle('dark-mode');
 
     if (body.classList.contains('dark-mode')) {
-        themeBtn.textContent = '☀️ Light Mode';
+        if (themeBtn) themeBtn.textContent = '☀️ Light Mode';
         localStorage.setItem('theme', 'dark');
     } else {
-        themeBtn.textContent = '🌙 Dark Mode';
+        if (themeBtn) themeBtn.textContent = '🌙 Dark Mode';
         localStorage.setItem('theme', 'light');
     }
 }
 
-// --- Restore Saved Theme on Page Load ---
+// --- Restore Saved Preferences on Page Load ---
 document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('theme');
     const themeBtn = document.getElementById('themeToggleBtn');
@@ -78,5 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedTheme === 'dark') {
         document.body.classList.add('dark-mode');
         if (themeBtn) themeBtn.textContent = '☀️ Light Mode';
+    } else if (themeBtn) {
+        themeBtn.textContent = '🌙 Dark Mode';
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang && translations[savedLang]) {
+        changeLanguage(savedLang);
     }
 });
