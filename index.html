@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-en="Secure Banking & Utility Dashboard | Huokaing Thara" 
-           data-km="ផ្ទាំងគ្រប់គ្រងសុវត្ថិភាពធនាគារ និងឧបករណ៍ប្រើប្រាស់ | ហួកាំង ថារ៉ា"
-           data-vi="Bảng điều khiển Ngân hàng & Tiện ích Bảo mật | Huokaing Thara"
-           data-ja="セキュアバンキング＆ユーティリティダッシュボード | ホウカイン・タラ"
-           data-ko="보안 뱅킹 및 유틸리티 대시보드 | 후오카인 타라"
-           data-th="แดชบอร์ดธนาคารและความปลอดภัย | ฮัวไคก์ ธารา">
-        Secure Banking & Utility Dashboard | Huokaing Thara
+    <title data-en="Huokaing Thara Banking Portal | Post-Penetration Testing Verified Release"
+           data-km="ផតថលធនាគារ ហួកាំង ថារ៉ា | ការដាក់ឱ្យដំណើរការផ្ទៀងផ្ទាត់សុវត្ថិភាពក្រោយពេលសាកល្បងជ្រៀតចូល"
+           data-vi="Cổng Ngân hàng Huokaing Thara | Bản phát hành đã xác thực sau kiểm tra xâm nhập"
+           data-ja="ホウカイン・タラ バンキングポータル | ペネトレーションテスト検証済みリリース"
+           data-ko="후오카인 타라 뱅킹 포털 | 모의 해킹 검증 완료 배포"
+           data-th="พอร์ทัลธนาคาร ฮัวไคก์ ธารา | รุ่นที่ได้รับการตรวจสอบความปลอดภัยหลังการทดสอบการเจาะระบบ">
+        Huokaing Thara Banking Portal | Post-Penetration Testing Verified Release
     </title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="bank.jpg">
@@ -17,19 +17,19 @@
 <body>
 
     <!-- Central Logo Banner -->
-    <div class="logo-container" style="display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; margin: 20px 0;">
-        <img src="penetration_testing_announcement2.jpg" alt="Penetration Testing Announcement Logo" class="central-logo" style="display: block; margin: 0 auto;">
+    <div class="logo-container">
+        <img src="penetration_testing_announcement2.jpg" alt="Penetration Testing Announcement Logo" class="central-logo">
     </div>
 
     <!-- Navigation Header -->
     <header class="navbar">
         <div class="logo-area">
             <div class="logo-icon">
-                <img src="bank.jpg" alt="Logo" style="width: 24px; height: 24px; object-fit: contain;">
+                <img src="bank.jpg" alt="Huokaing Thara Bank Logo" class="brand-mark">
             </div>
             <div class="logo-text">
-                <h1 id="headerTitle" 
-                    data-en="Huokaing Thara Banking Portal" 
+                <h1 id="headerTitle"
+                    data-en="Huokaing Thara Banking Portal"
                     data-km="ផតថលធនាគារ ហួកាំង ថារ៉ា"
                     data-vi="Cổng Ngân hàng Huokaing Thara"
                     data-ja="ホウカイン・タラ バンキングポータル"
@@ -37,8 +37,8 @@
                     data-th="พอร์ทัลธนาคาร ฮัวไคก์ ธารา">
                     Huokaing Thara Banking Portal
                 </h1>
-                <p id="headerSubtitle" 
-                   data-en="Post-Penetration Testing Verified Release" 
+                <p id="headerSubtitle"
+                   data-en="Post-Penetration Testing Verified Release"
                    data-km="ការដាក់ឱ្យដំណើរការផ្ទៀងផ្ទាត់សុវត្ថិភាពក្រោយពេលសាកល្បងជ្រៀតចូល"
                    data-vi="Bản phát hành đã xác thực sau kiểm tra xâm nhập"
                    data-ja="ペネトレーションテスト検証済みリリース"
@@ -49,24 +49,22 @@
             </div>
         </div>
 
-        <!-- Google Translate Container (Hidden, handled via custom selector) -->
-        <div id="google_translate_element" style="display: none;"></div>
-
         <!-- Language Selector Dropdown -->
-        <div class="lang-dropdown">
-          <select id="langSelect" class="lang-switch-btn" onchange="changeLanguage(this.value)">
-            <option value="en">English / EN</option>
-            <option value="km">ភាសាខ្មែរ / KH</option>
-            <option value="vi">Tiếng Việt / VI</option>
-            <option value="ja">日本語 / JA</option>
-            <option value="ko">한국어 / KO</option>
-            <option value="th">ไทย / TH</option>
-          </select>
-        </div>
+        <nav class="lang-dropdown" aria-label="Language selector">
+            <label for="langSelect" class="sr-only">Select Language</label>
+            <select id="langSelect" class="lang-switch-btn" onchange="changeLanguage(this.value)">
+                <option value="en">English / EN</option>
+                <option value="km">ភាសាខ្មែរ / KH</option>
+                <option value="vi">Tiếng Việt / VI</option>
+                <option value="ja">日本語 / JA</option>
+                <option value="ko">한국어 / KO</option>
+                <option value="th">ไทย / TH</option>
+            </select>
+        </nav>
     </header>
 
     <!-- Announcement Banner -->
-    <div class="announcement-banner" id="announcementText" 
+    <div class="announcement-banner" id="announcementText" role="status"
          data-en="🔒 System Security Verified: Penetration testing passed successfully. New customer utilities added below!"
          data-km="🔒 បញ្ជាក់សុវត្ថិភាពប្រព័ន្ធ៖ ការធ្វើតេស្តជ្រៀតចូលបានជោគជ័យ។ បានបន្ថែមមុខងារថ្មីៗសម្រាប់អតិថិជនខាងក្រោម!"
          data-vi="🔒 Đã xác thực bảo mật hệ thống: Kiểm thử xâm nhập thành công. Các tiện ích khách hàng mới được thêm bên dưới!"
@@ -78,29 +76,29 @@
 
     <!-- Dashboard Modules Grid -->
     <main class="dashboard-grid">
-        
+
         <!-- Card 1: QR Code Scanner -->
-        <div class="dashboard-card">
-            <a href="https://tharahuokaing.github.io/bank_scan_upload_qr2/">
+        <article class="dashboard-card">
+            <a href="https://tharahuokaing.github.io/bank_scan_upload_qr2/" target="_blank" rel="noopener noreferrer">
                 <img src="qr.jpg" alt="QR Scanner Icon" class="card-icon">
-                <h3 data-en="QR Code 2" 
+                <h2 data-en="QR Code 2"
                     data-km="កូដ QR 2"
                     data-vi="Mã QR 2"
                     data-ja="QRコード 2"
                     data-ko="QR 코드 2"
                     data-th="คิวอาร์โค้ด 2">
-                    QR Code
-                </h3>
-                <p data-en="QR Scanner & Fast Payment Upload" 
+                    QR Code 2
+                </h2>
+                <p data-en="QR Scanner &amp; Fast Payment Upload"
                    data-km="ម៉ាស៊ីនស្កេន និងទូទាត់រហ័ស"
-                   data-vi="Máy quét QR & Tải lên Thanh toán Nhanh"
+                   data-vi="Máy quét QR &amp; Tải lên Thanh toán Nhanh"
                    data-ja="QRスキャナー＆クイック決済アップロード"
                    data-ko="QR 스캐너 및 빠른 결제 업로드"
                    data-th="เครื่องสแกน QR และอัปโหลดชำระเงินด่วน">
-                    QR Scanner & Fast Payment Upload
+                    QR Scanner &amp; Fast Payment Upload
                 </p>
-                <span class="card-link" 
-                      data-en="Open Module" 
+                <span class="card-link"
+                      data-en="Open Module"
                       data-km="បើកកម្មវិធី"
                       data-vi="Mở Mô-đun"
                       data-ja="モジュールを開く"
@@ -109,30 +107,30 @@
                     Open Module
                 </span>
             </a>
-        </div>
+        </article>
 
         <!-- Card 2: Legend Cinema -->
-        <div class="dashboard-card">
-            <a href="https://tharahuokaing.github.io/bank_cinema2/">
+        <article class="dashboard-card">
+            <a href="https://tharahuokaing.github.io/bank_cinema2/" target="_blank" rel="noopener noreferrer">
                 <img src="cinema.jpg" alt="Cinema Icon" class="card-icon">
-                <h3 data-en="Cinema Booking 2" 
+                <h2 data-en="Cinema Booking 2"
                     data-km="កក់សំបុត្រកុន 2"
                     data-vi="Đặt vé Xem phim 2"
                     data-ja="シネマ予約 2"
                     data-ko="영화 예매 2"
                     data-th="จองตั๋วภาพยนตร์ 2">
-                    Cinema Booking
-                </h3>
-                <p data-en="Legend Cinema Ticketing & Trailers" 
+                    Cinema Booking 2
+                </h2>
+                <p data-en="Legend Cinema Ticketing &amp; Trailers"
                    data-km="កក់សំបុត្រ និងទស្សនាវីដេអូ"
-                   data-vi="Đặt vé & Trailer Phim Legend"
+                   data-vi="Đặt vé &amp; Trailer Phim Legend"
                    data-ja="レジェンドシネマ発券＆予告編"
                    data-ko="레전드 시네마 예매 및 예고편"
                    data-th="จองตั๋วและตัวอย่างภาพยนตร์ Legend Cinema">
-                    Legend Cinema Ticketing & Trailers
+                    Legend Cinema Ticketing &amp; Trailers
                 </p>
-                <span class="card-link" 
-                      data-en="Open Module" 
+                <span class="card-link"
+                      data-en="Open Module"
                       data-km="បើកកម្មវិធី"
                       data-vi="Mở Mô-đun"
                       data-ja="モジュールを開く"
@@ -141,39 +139,39 @@
                     Open Module
                 </span>
             </a>
-        </div>
+        </article>
 
         <!-- Card 3: Global Currency Calculator -->
-        <div class="dashboard-card">
-            <a href="https://tharahuokaing.github.io/bank_calculator2/">
+        <article class="dashboard-card">
+            <a href="https://tharahuokaing.github.io/bank_calculator2/" target="_blank" rel="noopener noreferrer">
                 <img src="calculator.jpg" alt="Calculator Icon" class="card-icon">
-                <h3 data-en="Currency Calculator 2" 
+                <h2 data-en="Currency Calculator 2"
                     data-km="ម៉ាស៊ីនគណនាប្រាក់ 2"
                     data-vi="Máy tính Tiền tệ 2"
                     data-ja="通貨計算機 2"
                     data-ko="통화 계산기 2"
                     data-th="เครื่องคำนวณสกุลเงิน 2">
-                    Currency Calculator
-                </h3>
-                <p data-en="Global Exchange Rates & Daily Sync" 
+                    Currency Calculator 2
+                </h2>
+                <p data-en="Global Exchange Rates &amp; Daily Sync"
                    data-km="អត្រាប្តូរប្រាក់អន្តរជាតិប្រចាំថ្ងៃ"
-                   data-vi="Tỷ giá Toàn cầu & Đồng bộ Hàng ngày"
+                   data-vi="Tỷ giá Toàn cầu &amp; Đồng bộ Hàng ngày"
                    data-ja="グローバル為替レート＆毎日の同期"
                    data-ko="글로벌 환율 및 일일 동기화"
                    data-th="อัตราแลกเปลี่ยนทั่วโลกและการซิงค์รายวัน">
-                    Global Exchange Rates & Daily Sync
+                    Global Exchange Rates &amp; Daily Sync
                 </p>
-                <span class="card-link" 
-                      data-en="Open Module" 
+                <span class="card-link"
+                      data-en="Open Module"
                       data-km="បើកកម្មវិធី"
                       data-vi="Mở Mô-đun"
                       data-ja="モジュールを開く"
                       data-ko="모듈 열기"
-                      data-th="เปิดโมດูล">
+                      data-th="เปิดโมดูล">
                     Open Module
                 </span>
             </a>
-        </div>
+        </article>
 
     </main>
 
@@ -185,11 +183,11 @@
            data-ja="&copy; 2026 ホウカイン・タラ 銀行 1 &amp; 2. 全著作権所有."
            data-ko="&copy; 2026 후오카인 타라 은행 1 &amp; 2. 모든 권리 보유."
            data-th="&copy; 2026 ธนาคาร Huokaing Thara 1 &amp; 2 สงวนลิขสิทธิ์ทั้งหมด">
-           &copy; 2026 Huokaing Thara Bank 1 &amp; 2. All rights reserved.
+            &copy; 2026 Huokaing Thara Bank 1 &amp; 2. All rights reserved.
         </p>
     </footer>
-   
-    <!-- External JavaScript Link -->
+
+    <!-- External Scripts -->
     <script src="script.js"></script>
     <script src="ultra_secure_mode.js"></script>
     <script src="music.js"></script>
